@@ -1,5 +1,3 @@
-# academics-projects
-
 # MSc Data Science: Academic Projects
 
 **Abhiram Jammula**, MSc Data Science, Aston University (London)
@@ -94,7 +92,7 @@ A consultancy report for a fictional AI e-commerce platform that wants to keep m
 - **Popularity-bias monitoring**, so long-tail products and smaller sellers aren't pushed out.
 - **Ongoing governance** using the NIST Generative AI Profile, EU AI Act risk tiers (Articles 5 and 50) and co-design with customers, sellers and compliance staff.
 
-**Files:** [Report (Word)](03_ShopSense_AI/ShopSense_AI_Report.docx) · [Slides (PowerPoint)](03_ShopSense_AI/ShopSense_AI_Slides.pptx)
+**Files:** [Report (PDF)](03_ShopSense_AI/ShopSense_AI_Report.pdf) · [Slides (PDF)](03_ShopSense_AI/ShopSense_AI_Slides.pdf) · editable [Word](03_ShopSense_AI/ShopSense_AI_Report.docx) and [PowerPoint](03_ShopSense_AI/ShopSense_AI_Slides.pptx)
 
 ---
 
@@ -108,12 +106,23 @@ Each activity has its own thresholds, because each one is affected by the weathe
 
 | Activity | Rain threshold | Also checks |
 | --- | --- | --- |
-| Drying laundry | 40% (strictest) | Rain only |
-| Football | 65% (most tolerant) | Temperature |
+| Drying laundry | 40% (strictest) | Wind above 22 mph |
+| Cycling | 60% | Wind above 18 mph |
+| Football | 65% (most tolerant) | Heat above 28°C |
 | Morning walk | 70% | Cold below 2°C, wind above 20 mph |
-| Cycling | Activity-specific | Wind |
 
-**Example:** with a 59.7% chance of rain and 30 mph wind, the recommender advises against walking, cycling and drying laundry, but says football is fine. A single "will it rain?" answer couldn't make those distinctions.
+**The rain model:** a logistic regression on four features (humidity, pressure, wind speed and cloud cover) with 71.9% test accuracy.
+
+**Example from the notebook:** for a day with 30 mph wind, 82% cloud cover and 14.2°C, the model predicts a **66.39%** chance of rain. The recommender then gives different advice for each activity:
+
+| Activity | Advice |
+| --- | --- |
+| Morning walk | Windy conditions. Walk only if necessary. |
+| Cycling | Not recommended because rain is likely. |
+| Football | Not advised. The pitch may be wet. |
+| Drying laundry | Don't dry clothes outside today. Rain may arrive. |
+
+The walk is flagged for wind rather than rain, because 66% is below its 70% rain threshold. A single "will it rain?" answer couldn't make that distinction.
 
 **Data:** 2,192 daily records of London weather, 2020 to 2025. This is a **synthetic dataset generated with AI** for teaching purposes, not real Met Office data.
 
@@ -122,9 +131,9 @@ Each activity has its own thresholds, because each one is affected by the weathe
 **Tech:** Python, pandas, scikit-learn
 
 **Files:**
-- [Individual report (Word)](04_Weather_Activity_Recommender/my_contribution/Individual_Report_Smart_Activity_Recommender.docx)
+- [Individual report (PDF)](04_Weather_Activity_Recommender/my_contribution/Individual_Report_Smart_Activity_Recommender.pdf) · [Word](04_Weather_Activity_Recommender/my_contribution/Individual_Report_Smart_Activity_Recommender.docx)
 - [Notebook: analysis, rain model and recommender](04_Weather_Activity_Recommender/my_contribution/weather_analysis_and_recommender.ipynb)
-- [Implementation](04_Weather_Activity_Recommender/my_contribution/Implementation_Smart_Activity_Recommender.docx) · [Code explanation](04_Weather_Activity_Recommender/my_contribution/Code_Explanation.docx) · [Problem statement and methodology](04_Weather_Activity_Recommender/my_contribution/Problem_Statement_and_Methodology.docx) · [Common trunk design](04_Weather_Activity_Recommender/my_contribution/Common_Trunk_Design.docx)
+- [Implementation](04_Weather_Activity_Recommender/my_contribution/Implementation_Smart_Activity_Recommender.pdf) · [Code explanation](04_Weather_Activity_Recommender/my_contribution/Code_Explanation.pdf) · [Problem statement and methodology](04_Weather_Activity_Recommender/my_contribution/Problem_Statement_and_Methodology.pdf) · [Common trunk design](04_Weather_Activity_Recommender/my_contribution/Common_Trunk_Design.pdf)
 - [Project brief](04_Weather_Activity_Recommender/project_brief)
 
 ---
@@ -143,7 +152,7 @@ WRSX is a fictional listed advertising group in *The Strategy Experience* simula
 
 *Case data: The Strategy Experience, Learning Dynamics Ltd.*
 
-**Files:** [Strategic report (PDF)](05_WRSX_Strategy_Simulation/WRSX_Strategic_Report_Group_H.pdf) · [Presentation (PowerPoint)](05_WRSX_Strategy_Simulation/WRSX_Group_H_Presentation.pptx) · [Board meetings (Word)](05_WRSX_Strategy_Simulation/WRSX_Board_Meetings.docx)
+**Files:** [Strategic report (PDF)](05_WRSX_Strategy_Simulation/WRSX_Strategic_Report_Group_H.pdf) · [Presentation (PDF)](05_WRSX_Strategy_Simulation/WRSX_Group_H_Presentation.pdf) · [Board meetings (PDF)](05_WRSX_Strategy_Simulation/WRSX_Board_Meetings.pdf)
 
 ---
 
